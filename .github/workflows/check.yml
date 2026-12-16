@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The check on a pull request that lists a plugin (decision 0030 in
+# gcarstoiu/gexis-curator). pull_request_target runs this file and tools/ as
+# they are on main, never the pull request's: its files are only read, as
+# data, by tools/check.py, which runs the curator's own package check from the
+# commit in tools/curator-ref. Read-only, no secrets.
+name: Check a listing
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: catalogue
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The pull request, as data
+        working-directory: catalogue
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "+refs/pull/${PR}/head:refs/remotes/pr/head"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: The curator, at the commit in tools/curator-ref
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet "gexis-curator @ git+https://github.com/gcarstoiu/gexis-curator@$(cat catalogue/tools/curator-ref)"
+      - name: Check
+        env:
+          BASE: ${{ github.base_ref }}
+        run: /tmp/venv/bin/python catalogue/tools/check.py --repo catalogue --base "origin/$BASE" --head refs/remotes/pr/head

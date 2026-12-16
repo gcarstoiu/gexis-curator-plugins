@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The catalogue's own tools, tested against the curator's package check at the
+# commit in tools/curator-ref.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: The curator, at the commit in tools/curator-ref
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet pytest "gexis-curator @ git+https://github.com/gcarstoiu/gexis-curator@$(cat tools/curator-ref)"
+      - run: PYTHONPATH=tools /tmp/venv/bin/python -m pytest -q tools
+      - name: Every entry on main is valid
+        run: python3 tools/catalogue.py index plugins 1 > /dev/null

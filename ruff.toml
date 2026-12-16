@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+line-length = 100
+target-version = "py314"
+src = ["tools"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]
+allowed-confusables = ["’"]
+
+[lint.per-file-ignores]
+"tools/test_*.py" = ["S"]
+
+[lint.isort]
+known-first-party = ["catalogue", "check"]
+known-third-party = ["gexis_curator"]
