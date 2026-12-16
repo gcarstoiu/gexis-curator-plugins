@@ -13,7 +13,21 @@
       "size": 790,
       "contract": 0,
       "curator": "0.1.0",
-      "kinds": ["report_check"],
+      "kinds": [
+        "report_check"
+      ],
+      "hosts": []
+    },
+    {
+      "version": "0.2.0",
+      "url": "https://github.com/gcarstoiu/gexis-curator-sample-plugins/releases/download/sample-short-tracks-0.2.0/sample-short-tracks-0.2.0.tar.gz",
+      "sha256": "2eda15fe7abec6dcaec73df0f158497d524e13cf2e069e4e64e6b2d7908f01d0",
+      "size": 831,
+      "contract": 0,
+      "curator": "0.1.0",
+      "kinds": [
+        "report_check"
+      ],
       "hosts": []
     }
   ]
