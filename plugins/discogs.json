@@ -1,0 +1,27 @@
+{
+  "id": "discogs",
+  "name": "Discogs",
+  "summary": "Albums MusicBrainz lacks, matched against Discogs. Needs your Discogs personal access token.",
+  "author": "gcarstoiu",
+  "source": "https://github.com/gcarstoiu/gexis-curator-discogs",
+  "licence": "GPL-3.0-or-later",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/gcarstoiu/gexis-curator-discogs/releases/download/v0.1.0/discogs-0.1.0.tar.gz",
+      "sha256": "cc17b567d8bbf570d4d506a91b844b4d85da1aa967c4bbf644e662a191e93ecd",
+      "size": 200538,
+      "contract": 1,
+      "curator": "0.1.0",
+      "kinds": [
+        "metadata_source"
+      ],
+      "hosts": [
+        {
+          "host": "api.discogs.com",
+          "per_second": 1.0
+        }
+      ]
+    }
+  ]
+}
