@@ -125,6 +125,7 @@ def check_entry(
                 _hosts(plugin.hosts),
                 _hosts((h["host"], h["per_second"]) for h in v["hosts"]),
             ),
+            ("contacts", plugin.contacts, v.get("contacts", "")),
         ):
             if got != want:
                 raise Invalid(

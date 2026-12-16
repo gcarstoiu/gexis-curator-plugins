@@ -54,11 +54,12 @@ VERSION_FIELDS = {
     "curator",
     "kinds",
     "hosts",
+    "contacts",
     "withdrawn",
     "blocked",
 }
 #: What a version is, once listed: never changed afterwards.
-PINNED = ("version", "url", "sha256", "size", "contract", "curator", "kinds", "hosts")
+PINNED = ("version", "url", "sha256", "size", "contract", "curator", "kinds", "hosts", "contacts")
 FORMAT = 1
 
 
@@ -176,6 +177,8 @@ def validate(entry: object, filename: str | None = None) -> dict[str, Any]:
             )
         _kinds(v, at)
         _hosts(v, at)
+        if "contacts" in v:
+            _text(v, "contacts", 60, at)
         _pulled(v, at)
     return entry
 
