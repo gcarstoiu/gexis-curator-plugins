@@ -5,6 +5,7 @@
   "author": "gcarstoiu",
   "source": "https://github.com/gcarstoiu/gexis-curator-sample-plugins",
   "licence": "GPL-3.0-or-later",
+  "blocked": "A test of blocking: the sample is not harmful.",
   "versions": [
     {
       "version": "0.1.0",
