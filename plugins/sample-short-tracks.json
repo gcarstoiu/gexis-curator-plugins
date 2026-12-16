@@ -1,0 +1,20 @@
+{
+  "id": "sample-short-tracks",
+  "name": "Short tracks (sample)",
+  "summary": "In the health report, lists albums with tracks shorter than a length you set.",
+  "author": "gcarstoiu",
+  "source": "https://github.com/gcarstoiu/gexis-curator-sample-plugins",
+  "licence": "GPL-3.0-or-later",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/gcarstoiu/gexis-curator-sample-plugins/releases/download/sample-short-tracks-0.1.0/sample-short-tracks-0.1.0.tar.gz",
+      "sha256": "a05f365ff9d04188048dc3413e805db59f96f5779e39ce2845b0864b681ec2b9",
+      "size": 790,
+      "contract": 0,
+      "curator": "0.1.0",
+      "kinds": ["report_check"],
+      "hosts": []
+    }
+  ]
+}
