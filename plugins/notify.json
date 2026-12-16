@@ -1,0 +1,23 @@
+{
+  "id": "notify",
+  "name": "Notifications",
+  "summary": "A message when a check, matching or applying finishes, sent through Apprise to Gotify, ntfy, email and more.",
+  "author": "gcarstoiu",
+  "source": "https://github.com/gcarstoiu/gexis-curator-notify",
+  "licence": "GPL-3.0-or-later",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/gcarstoiu/gexis-curator-notify/releases/download/v0.1.0/notify-0.1.0.tar.gz",
+      "sha256": "7a101dbac3540af49cff30e8ae6c718dbd7ca000ddb917c80a6d4026934d93b3",
+      "size": 2620568,
+      "contract": 1,
+      "curator": "0.1.0",
+      "kinds": [
+        "notifier"
+      ],
+      "hosts": [],
+      "contacts": "the services you set"
+    }
+  ]
+}
