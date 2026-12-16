@@ -45,7 +45,7 @@ The decision behind it is
          "url": "https://github.com/your-github-name/curator-short-tracks/releases/download/v0.1.0/short-tracks-0.1.0.tar.gz",
          "sha256": "…the package's SHA-256…",
          "size": 1234,
-         "contract": 0,
+         "contract": 1,
          "curator": "0.1.0",
          "kinds": ["report_check"],
          "hosts": []
@@ -83,6 +83,7 @@ The decision behind it is
 | `versions[].contract` | The plugin contract its `plugin.json` names. |
 | `versions[].curator` | The lowest gexis-curator release it needs. |
 | `versions[].kinds` | Its `plugin.json`'s `kinds`, in the same order. Shown in the catalogue. |
+| `versions[].contacts` | Its `plugin.json`'s `contacts`, when it has one: who else it contacts, when its settings say so, such as `the services you set`. Shown before the install. |
 | `versions[].hosts` | Its `plugin.json`'s `hosts`: every outside host, with its `per_second`; `[]` if it contacts none. Shown before the install. |
 
 ## What the checks do

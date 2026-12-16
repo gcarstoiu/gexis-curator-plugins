@@ -20,7 +20,7 @@ from catalogue import Invalid
 
 SOURCE = "https://github.com/someone/curator-short-tracks"
 MANIFEST: dict[str, Any] = {
-    "contract": 0,
+    "contract": 1,
     "id": "short-tracks",
     "name": "Short tracks",
     "version": "0.1.0",
@@ -56,7 +56,7 @@ def version(data: bytes, number: str = "0.1.0", **changes: Any) -> dict[str, Any
         "url": f"{SOURCE}/releases/download/v{number}/short-tracks-{number}.tar.gz",
         "sha256": hashlib.sha256(data).hexdigest(),
         "size": len(data),
-        "contract": 0,
+        "contract": 1,
         "curator": "0.1.0",
         "kinds": ["report_check"],
         "hosts": [{"host": "example.org", "per_second": 1}],
@@ -140,9 +140,10 @@ def test_compiled_code_under_another_name_is_refused_too(make: Any) -> None:
         ({"name": "Shorter tracks"}, "name"),
         ({"version": "0.2.0"}, "version"),
         ({"licence": "MIT"}, "licence"),
-        ({"kinds": ["report_check", "exporter"]}, "kinds"),
+        ({"kinds": ["report_check", "notifier"]}, "kinds"),
         ({"hosts": [{"host": "example.org", "per_second": 2}]}, "hosts"),
         ({"hosts": []}, "hosts"),
+        ({"contacts": "the services you set"}, "contacts"),
     ],
 )
 def test_the_manifest_must_say_what_the_entry_says(
@@ -156,7 +157,7 @@ def test_the_manifest_must_say_what_the_entry_says(
 
 def test_the_contract_must_be_the_manifest_s(make: Any) -> None:
     data = make()
-    listed = version(data, contract=1)
+    listed = version(data, contract=2)
     with pytest.raises(Invalid, match=r"plugin\.json says contract"):
         run(None, entry(listed), {listed["url"]: data})
 
@@ -175,7 +176,7 @@ def test_a_contract_the_curator_does_not_serve_is_refused(make: Any) -> None:
             entry(listed),
             fetch=fetch,
             package_check=packages.check,
-            contracts=frozenset({1}),
+            contracts=frozenset({2}),
         )
 
 
@@ -332,3 +333,16 @@ def test_the_index_holds_every_entry_by_id_with_its_serial(make: Any, tmp_path: 
     for serial in (0, -1):
         with pytest.raises(ValueError):
             catalogue.index([], serial)
+
+
+def test_contacts_listed_as_the_manifest_says_pass(make: Any) -> None:
+    data = make(contacts="the services you set")
+    listed = version(data, contacts="the services you set")
+    assert run(None, entry(listed), {listed["url"]: data})[-1].endswith("package check passes")
+
+
+def test_contacts_are_one_short_line(make: Any) -> None:
+    data = make()
+    listed = version(data, contacts="x" * 61)
+    with pytest.raises(Invalid, match="'contacts'"):
+        run(None, entry(listed), {listed["url"]: data})
