@@ -18,6 +18,19 @@
       ],
       "hosts": [],
       "contacts": "the services you set"
+    },
+    {
+      "version": "0.2.0",
+      "url": "https://github.com/gcarstoiu/gexis-curator-notify/releases/download/v0.2.0/notify-0.2.0.tar.gz",
+      "sha256": "0b164004def77746c6ac53d0c63933d35f20a1b4dd6a9925a92e8c328156bf97",
+      "size": 2621391,
+      "contract": 1,
+      "curator": "0.1.0",
+      "kinds": [
+        "notifier"
+      ],
+      "hosts": [],
+      "contacts": "the services you set"
     }
   ]
 }
